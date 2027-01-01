@@ -62,17 +62,8 @@ EXPECTED_IDS = {
         "deepseek-v4-pro",
         "qwen3.8-max",
         "glm-5.3",
-        "trustedrouter/deepseek/deepseek-v4-flash",
-        "trustedrouter/anthropic/claude-sonnet-5.5",
-        "trustedrouter/openai/gpt-6.2-sol",
-        "trustedrouter/google/gemini-4-hydrogen",
-        "trustedrouter/x-ai/grok-4.7",
-        "trustedrouter/qwen/qwen4-max",
-        "trustedrouter/moonshotai/kimi-k3.1-pro",
-        "trustedrouter/z-ai/glm-5.4",
-        "trustedrouter/mistralai/mistral-large-4",
-        "trustedrouter/meta-llama/llama-4-maverick",
-        "trustedrouter/minimax/minimax-m4",
+        "trustedrouter/confidential",
+        "trustedrouter/auto",
     },
     "docsgpt": {"docsgpt-local"},
 }
@@ -329,7 +320,6 @@ class TestRegistryPermutations:
             i for i in EXPECTED_IDS["openai_compatible"] if i.startswith("trustedrouter/")
         }
         for m in models:
-            assert m.id == f"trustedrouter/{m.upstream_model_id}"
             assert m.base_url == "https://api.trustedrouter.com/v1"
             assert m.api_key == "tr-test"
         assert EXPECTED_IDS["openrouter"] <= {m.id for m in reg.get_all_models()}

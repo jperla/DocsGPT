@@ -76,11 +76,11 @@ Each provider's models are registered when its key is set. `API_KEY` counts as t
 | `DEEPSEEK_API_KEY`    | DeepSeek (`deepseek-v4-flash`, `deepseek-v4-pro`)  |
 | `DASHSCOPE_API_KEY`   | Alibaba Qwen (`qwen3.8-max`)                       |
 | `ZAI_API_KEY`         | Z.ai GLM (`glm-5.3`)                               |
-| `TRUSTEDROUTER_API_KEY` | TrustedRouter (`trustedrouter/anthropic/claude-sonnet-5.5`, `trustedrouter/openai/gpt-6.2-sol`, ...) |
+| `TRUSTEDROUTER_API_KEY` | TrustedRouter (`trustedrouter/confidential`, `trustedrouter/auto`) |
 
 With `LLM_NAME` unset, `LLM_PROVIDER` decides the default. With `LLM_PROVIDER=openai`, `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` both set, both providers appear in the picker and `gpt-5.5` is the default. To make a DeepSeek, Qwen or GLM model the default, set `LLM_NAME` to its id (for example `LLM_NAME=deepseek-v4-flash`).
 
-TrustedRouter ids carry a `trustedrouter/` prefix so they never replace the same model from another provider. To offer another model from [its list](https://api.trustedrouter.com/v1/models), copy an entry of `trustedrouter.yaml` into a model YAML and change both `id` (to a new `trustedrouter/...` id) and `upstream_model_id`, then update its name, capabilities and pricing. An entry that keeps the old `id` replaces the built-in model instead of adding one.
+The two TrustedRouter ids choose a model for each request. `trustedrouter/confidential` only uses routes where the model also runs on attested hardware, and it can cost more than `trustedrouter/auto`. To offer a specific model from [its list](https://api.trustedrouter.com/v1/models), add it in **Settings > Custom Models**.
 
 To add a provider or model that is not in the catalog, write a model YAML and load it with [`MODELS_CONFIG_DIR`](/Deploying/DocsGPT-Settings#adding-custom-models-models_config_dir).
 
